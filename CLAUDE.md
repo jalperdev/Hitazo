@@ -31,12 +31,13 @@ Hitazo es una versión casera del juego **Hitster**, hecha como web instalable (
 ## Pantalla de inicio
 Título, jugadores (de 1 a 10, con nombres), **estilo**, forma de jugar, dónde suena la música y cartas para ganar.
 
-Hay seis estilos:
+Hay siete estilos:
 - Todos los tiempos
 - Los 40 Principales
 - Hits del verano
 - Reguetón
 - Teen time: boy bands, girl groups, pop adolescente, Disney Channel y canciones de películas Disney (`teen` en `data.js`)
+- Bandas sonoras: canciones y temas instrumentales de cine, series y musicales (`bso` en `data.js`). En los instrumentales el título lleva el nombre de la película (por ejemplo, «Theme from Jaws»), para que la búsqueda no confunda los muchos «Main Title» de un mismo compositor.
 - **Selecciona época**: cada jugador elige un año de inicio y otro de fin. El mazo se forma con todas las canciones de todas las listas, sin duplicados, y va alternando las épocas de los jugadores (`buildDeck`).
 
 Hay dos formas de jugar:
@@ -118,8 +119,8 @@ El usuario sube los archivos desde el móvil sin carpetas, así que **no crees s
 - Base de datos oficial: `https://hitster.jumboplay.com/hitster-assets/gameset_database.json`, con la estructura `gamesets[].sku` y `gamesets[].gameset_data.cards[{CardNumber, Spotify}]`. Puede que la web bloquee la descarga directa; para ese caso existe «Importar archivo» en Ajustes. **No incluyas esa base de datos en el repositorio.**
 
 ## Listas de canciones (`data.js`)
-- Tamaño actual: Todos los tiempos 1.595, Los 40 Principales 314, Hits del verano 334, Reguetón 254 y Teen time 288. Son 2.193 canciones distintas.
-- El año es el de la **primera publicación** de la canción, como single o en un álbum, la que fuera antes.
+- Tamaño actual: Todos los tiempos 1.595, Los 40 Principales 314, Hits del verano 334, Reguetón 254, Teen time 288 y Bandas sonoras 198. Son 2.311 canciones distintas.
+- El año es el de la **primera publicación** de la canción, como single o en un álbum, la que fuera antes. En Bandas sonoras, una canción anterior a la película lleva su año original (por ejemplo, «Unchained Melody» es de 1965, no de 1990, el año de *Ghost*).
 - Reglas al añadir canciones:
   - Nada de duplicados dentro de una lista (por `artista|título`).
   - Una canción que esté en varias listas lleva **el mismo año** en todas.

@@ -2802,6 +2802,207 @@ Ariana DeBose|This Wish|2023
 Auli'i Cravalho|Beyond|2024
 `;
 
+const BSO = `
+Gene Kelly|Singin' in the Rain|1952
+Harry Belafonte|Day-O (The Banana Boat Song)|1956
+Ben E. King|Stand by Me|1961
+Audrey Hepburn|Moon River|1961
+Monty Norman|James Bond Theme|1962
+Dick Dale|Misirlou|1962
+Henry Mancini|The Pink Panther Theme|1963
+The Ronettes|Be My Baby|1963
+The Beatles|Twist and Shout|1963
+Roy Orbison|Oh, Pretty Woman|1964
+Shirley Bassey|Goldfinger|1964
+Chuck Berry|You Never Can Tell|1964
+Julie Andrews|A Spoonful of Sugar|1964
+Simon & Garfunkel|The Sound of Silence|1965
+The Righteous Brothers|Unchained Melody|1965
+Ennio Morricone|The Good, the Bad and the Ugly|1966
+Ennio Morricone|The Ecstasy of Gold|1966
+Nancy Sinatra|Bang Bang (My Baby Shot Me Down)|1966
+The Monkees|I'm a Believer|1966
+Lalo Schifrin|Mission: Impossible Theme|1967
+Louis Armstrong|What a Wonderful World|1967
+Marvin Gaye|Ain't No Mountain High Enough|1967
+Simon & Garfunkel|Mrs. Robinson|1968
+Steppenwolf|Born to Be Wild|1968
+Dusty Springfield|Son of a Preacher Man|1968
+Harry Nilsson|Everybody's Talkin'|1969
+B.J. Thomas|Raindrops Keep Fallin' on My Head|1969
+George Baker Selection|Little Green Bag|1969
+Norman Greenbaum|Spirit in the Sky|1969
+The Jackson 5|I Want You Back|1969
+The Five Stairsteps|O-o-h Child|1970
+Nino Rota|The Godfather Waltz|1972
+Stealers Wheel|Stuck in the Middle with You|1972
+Lou Reed|Perfect Day|1972
+Mike Oldfield|Tubular Bells|1973
+Wings|Live and Let Die|1973
+Blue Swede|Hooked on a Feeling|1974
+Redbone|Come and Get Your Love|1974
+Carl Douglas|Kung Fu Fighting|1974
+John Williams|Theme from Jaws|1975
+Queen|Bohemian Rhapsody|1975
+Bill Conti|Gonna Fly Now|1976
+The Runaways|Cherry Bomb|1976
+John Williams|Star Wars Main Title|1977
+Bee Gees|Stayin' Alive|1977
+Bee Gees|How Deep Is Your Love|1977
+Electric Light Orchestra|Mr. Blue Sky|1977
+Iggy Pop|Lust for Life|1977
+John Travolta|You're the One That I Want|1978
+John Travolta|Summer Nights|1978
+Frankie Valli|Grease|1978
+John Williams|Superman Theme|1978
+Bob Seger|Old Time Rock & Roll|1978
+Rupert Holmes|Escape (The Piña Colada Song)|1979
+Irene Cara|Fame|1980
+John Williams|The Imperial March (Darth Vader's Theme)|1980
+Vangelis|Chariots of Fire|1981
+John Williams|Raiders March|1981
+Christopher Cross|Arthur's Theme (Best That You Can Do)|1981
+Diana Ross|Endless Love|1981
+Survivor|Eye of the Tiger|1982
+John Williams|E.T. Flying Theme|1982
+Joe Cocker|Up Where We Belong|1982
+Irene Cara|Flashdance... What a Feeling|1983
+Michael Sembello|Maniac|1983
+Kenny Loggins|Footloose|1984
+Deniece Williams|Let's Hear It for the Boy|1984
+Ray Parker Jr.|Ghostbusters|1984
+Harold Faltermeyer|Axel F|1984
+Glenn Frey|The Heat Is On|1984
+Bonnie Tyler|Holding Out for a Hero|1984
+Limahl|Never Ending Story|1984
+Joe Esposito|You're the Best|1984
+Phil Collins|Against All Odds (Take a Look at Me Now)|1984
+Stevie Wonder|I Just Called to Say I Love You|1984
+Simple Minds|Don't You (Forget About Me)|1985
+Huey Lewis & The News|The Power of Love|1985
+Alan Silvestri|Back to the Future|1985
+John Parr|St. Elmo's Fire (Man in Motion)|1985
+Survivor|Burning Heart|1985
+Lionel Richie|Say You, Say Me|1985
+Phil Collins|Separate Lives|1985
+Duran Duran|A View to a Kill|1985
+Kate Bush|Running Up That Hill (A Deal with God)|1985
+Kenny Loggins|Danger Zone|1986
+Berlin|Take My Breath Away|1986
+Peter Cetera|Glory of Love|1986
+Peter Gabriel|In Your Eyes|1986
+Ennio Morricone|Gabriel's Oboe|1986
+Metallica|Master of Puppets|1986
+Bill Medley|(I've Had) The Time of My Life|1987
+Patrick Swayze|She's Like the Wind|1987
+Starship|Nothing's Gonna Stop Us Now|1987
+Inner Circle|Bad Boys|1987
+The Beach Boys|Kokomo|1988
+Bobby McFerrin|Don't Worry, Be Happy|1988
+Ennio Morricone|Cinema Paradiso|1988
+Danny Elfman|Batman Theme|1989
+Danny Elfman|The Simpsons Main Title Theme|1989
+Roxette|It Must Have Been Love|1990
+Bryan Adams|(Everything I Do) I Do It for You|1991
+Celine Dion|Beauty and the Beast|1991
+Whitney Houston|I Will Always Love You|1992
+Whitney Houston|I Have Nothing|1992
+Vangelis|Conquest of Paradise|1992
+Urge Overkill|Girl, You'll Be a Woman Soon|1992
+Brad Kane|A Whole New World|1992
+John Williams|Theme from Jurassic Park|1993
+John Williams|Theme from Schindler's List|1993
+Bruce Springsteen|Streets of Philadelphia|1993
+Elton John|Can You Feel the Love Tonight|1994
+Elton John|Circle of Life|1994
+Seal|Kiss from a Rose|1994
+Wet Wet Wet|Love Is All Around|1994
+Lisa Loeb|Stay (I Missed You)|1994
+Alan Silvestri|Forrest Gump Suite|1994
+The Jon Spencer Blues Explosion|Bellbottoms|1994
+Coolio|Gangsta's Paradise|1995
+Tina Turner|GoldenEye|1995
+The Rembrandts|I'll Be There for You|1995
+Randy Newman|You've Got a Friend in Me|1995
+Celine Dion|Because You Loved Me|1996
+Des'ree|Kissing You|1996
+Underworld|Born Slippy .NUXX|1996
+Quad City DJ's|Space Jam|1996
+Celine Dion|My Heart Will Go On|1997
+Will Smith|Men in Black|1997
+Aerosmith|I Don't Want to Miss a Thing|1998
+Christina Aguilera|Reflection|1998
+Smash Mouth|All Star|1999
+Will Smith|Wild Wild West|1999
+Elvis Costello|She|1999
+Thomas Newman|Any Other Name|1999
+John Williams|Duel of the Fates|1999
+Phil Collins|You'll Be in My Heart|1999
+Hans Zimmer|Now We Are Free|2000
+LeAnn Rimes|Can't Fight the Moonlight|2000
+Clint Mansell|Lux Aeterna|2000
+Tomoyasu Hotei|Battle Without Honor or Humanity|2000
+John Williams|Hedwig's Theme|2001
+Howard Shore|Concerning Hobbits|2001
+Enya|May It Be|2001
+Yann Tiersen|Comptine d'un autre été, l'après-midi|2001
+Christina Aguilera|Lady Marmalade|2001
+Ewan McGregor|Come What May|2001
+Eminem|Lose Yourself|2002
+Chad Kroeger|Hero|2002
+Klaus Badelt|He's a Pirate|2003
+Fran Perea|1+1 son 7|2003
+Counting Crows|Accidentally in Love|2004
+Teriyaki Boyz|Tokyo Drift (Fast & Furious)|2006
+Chris Cornell|You Know My Name|2006
+Hans Zimmer|Why So Serious?|2008
+Paramore|Decode|2008
+Michael Giacchino|Married Life|2009
+Hans Zimmer|Time|2010
+Hans Zimmer|Dream Is Collapsing|2010
+Daft Punk|Derezzed|2010
+Kavinsky|Nightcall|2010
+Ramin Djawadi|Game of Thrones Main Title|2011
+Christina Perri|A Thousand Years|2011
+Taylor Swift|Safe & Sound|2011
+Adele|Skyfall|2012
+Alan Silvestri|The Avengers|2012
+Pharrell Williams|Happy|2013
+Idina Menzel|Let It Go|2013
+Hans Zimmer|Cornfield Chase|2014
+Hans Zimmer|No Time for Caution|2014
+The Weeknd|Earned It|2014
+Ellie Goulding|Love Me Like You Do|2015
+Wiz Khalifa|See You Again|2015
+Sam Smith|Writing's on the Wall|2015
+Justin Timberlake|CAN'T STOP THE FEELING!|2016
+Twenty One Pilots|Heathens|2016
+Kyle Dixon & Michael Stein|Stranger Things|2016
+Ryan Gosling|City of Stars|2016
+La La Land Cast|Another Day of Sun|2016
+Justin Hurwitz|Mia & Sebastian's Theme|2016
+Auli'i Cravalho|How Far I'll Go|2016
+Keala Settle|This Is Me|2017
+Hugh Jackman|The Greatest Show|2017
+Zac Efron|Rewrite the Stars|2017
+Manu Pilas|Bella Ciao|2017
+Lady Gaga|Shallow|2018
+Kendrick Lamar|All The Stars|2018
+Post Malone|Sunflower|2018
+Idina Menzel|Into the Unknown|2019
+Billie Eilish|No Time To Die|2020
+Carolina Gaitán - La Gaita|We Don't Talk About Bruno|2021
+Lady Gaga|Hold My Hand|2022
+Billie Eilish|What Was I Made For?|2023
+Dua Lipa|Dance The Night|2023
+Ryan Gosling|I'm Just Ken|2023
+Ludwig Göransson|Can You Hear The Music|2023
+Cynthia Erivo|Defying Gravity|2024
+Ariana Grande|Popular|2024
+HUNTR/X|Golden|2025
+Saja Boys|Soda Pop|2025
+`;
+
 function parse(block, tag) {
   return block.trim().split('\n').map(l => {
     const [artist, title, year] = l.split('|');
@@ -2815,6 +3016,7 @@ export const PLAYLISTS = {
   verano: { name: 'Hits del verano', songs: parse(VERANO, 'verano') },
   reggaeton: { name: 'Reguetón', songs: parse(REGGAETON, 'reggaeton') },
   teen: { name: 'Teen time', songs: parse(TEEN, 'teen') },
+  bso: { name: 'Bandas sonoras', songs: parse(BSO, 'bso') },
 };
 
 export const songKey = s => (s.artist + '|' + s.title).toLowerCase();
