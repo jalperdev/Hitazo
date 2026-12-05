@@ -98,7 +98,29 @@ function drawSong() {
 }
 
 // ================= Partida =================
+// ---- Deshacer: copias de la partida antes de cada paso importante ----
+let history = [];
+function snapshot() {
+  history.push({ g: JSON.stringify(game), screen });
+  if (history.length > 20) history.shift();
+}
+function undo() {
+  const last = history.pop();
+  if (!last) return;
+  const before = game?.pending?.song ? songKey(game.pending.song) : null;
+  game = JSON.parse(last.g);
+  const after = game?.pending?.song ? songKey(game.pending.song) : null;
+  if (before !== after || last.screen !== 'turn') aPause();
+  saveGame();
+  buzz(15);
+  toast('Deshecho');
+  go(last.screen);
+}
+const undoBtn = (extra = '') => history.length
+  ? `<button class="btn ghost undo ${extra}" id="undo">${ICON.undo} Deshacer</button>` : '';
+
 function startGame() {
+  history = [];
   const deck = buildDeck();
   if (deck.length < setup.count + 5) { toast('Hay muy pocas canciones para esta selección. Amplía las épocas.'); return; }
   game = {
@@ -119,6 +141,7 @@ function newPending() {
 }
 
 function nextPlayer() {
+  snapshot();
   game.current = (game.current + 1) % game.players.length;
   if (game.current === 0) game.round++;
   game.pending = null;
@@ -479,10 +502,12 @@ function renderPass() {
     </div>
     ${scoreChips(game.current)}
     <button class="btn primary wide big" id="ready">Empezar mi turno</button>
+    ${undoBtn('wide')}
   </section>`;
   $('#home').onclick = () => go('home');
   $('#scores').onclick = showScores;
   $('#ready').onclick = () => { if (!game.pending) newPending(); saveGame(); go('turn'); };
+  $('#undo')?.addEventListener('click', undo);
 }
 
 function showScores() {
@@ -529,7 +554,9 @@ function renderTurn() {
         <span class="badge">${ok ? '✓' : '✗'}</span>
       </li>`;
     }
-    items.splice(pd.insertIndex, 0, mystery);
+    // Si la carta ya se ha quedado, está en p.cards: se marca esa en vez de añadirla otra vez
+    if (phase === 'done' && pd.result?.kept) items[pd.insertIndex] = mystery;
+    else items.splice(pd.insertIndex, 0, mystery);
   }
 
   let deck = '';
@@ -555,11 +582,6 @@ function renderTurn() {
       ${pd.song.fromQr ? `<div class="year-fix"><span>Año de la carta</span>
         <div class="stepper"><button data-year="-1">−</button><output>${pd.song.year}</output><button data-year="1">+</button></div></div>
         <p class="small">Comprueba el año impreso en la carta: Spotify a veces da el de una reedición.</p>` : ''}
-      <p class="ask">¿Ha acertado ${esc(p.name)}?</p>
-      <div class="checks">
-        <button class="check ${pd.artistOk ? 'on' : ''}" data-check="artistOk" aria-pressed="${pd.artistOk}">${pd.artistOk ? '✓' : ''}<span>Artista</span></button>
-        <button class="check ${pd.titleOk ? 'on' : ''}" data-check="titleOk" aria-pressed="${pd.titleOk}">${pd.titleOk ? '✓' : ''}<span>Título</span></button>
-      </div>
     </div>`;
   } else if (phase === 'done') {
     const r = pd.result;
@@ -574,10 +596,25 @@ function renderTurn() {
   const next = game.players[(game.current + 1) % game.players.length];
   let cta = '';
   if (phase === 'listening') cta = `<button class="btn primary wide big" id="reveal">Desvelar carta</button>`;
-  if (phase === 'revealed') cta = `<button class="btn primary wide big" id="confirm">Confirmar</button>`;
   if (phase === 'done') cta = game.winner != null
     ? `<button class="btn primary wide big" id="to-win">¡Ver quién gana!</button>`
     : `<button class="btn primary wide big" id="next">${game.players.length > 1 ? `Pasar a ${esc(next.name)}` : 'Siguiente canción'}</button>`;
+  const anyCheck = pd.artistOk || pd.titleOk;
+  // Tras desvelar, en lugar del botón de continuar sale la pregunta: no se puede seguir sin contestar
+  const bottom = phase === 'revealed'
+    ? `<div class="ask-sheet" role="group" aria-label="¿Qué ha acertado ${esc(p.name)}?">
+        <p class="ask">¿Qué ha acertado ${esc(p.name)}?</p>
+        <div class="checks">
+          <button class="check ${pd.artistOk ? 'on' : ''}" data-check="artistOk" aria-pressed="${pd.artistOk}">${pd.artistOk ? '✓' : ''}<span>Artista</span></button>
+          <button class="check ${pd.titleOk ? 'on' : ''}" data-check="titleOk" aria-pressed="${pd.titleOk}">${pd.titleOk ? '✓' : ''}<span>Título</span></button>
+        </div>
+        <button class="check none" id="none">Ninguno</button>
+        <div class="cta-row">
+          ${undoBtn()}
+          <button class="btn primary wide big" id="confirm" ${anyCheck ? '' : 'disabled'}>Confirmar</button>
+        </div>
+      </div>`
+    : `<div class="cta-bar"><div class="cta-row">${undoBtn()}${cta}</div></div>`;
 
   app.innerHTML = `
   <section class="screen turn">
@@ -592,7 +629,7 @@ function renderTurn() {
       <ol class="timeline" id="timeline">${items.join('')}</ol>
       <p class="tl-end">Más reciente</p>
     </div>
-    <div class="cta-bar">${cta}</div>
+    ${bottom}
     ${qr ? `<div class="scanner" id="scanner" hidden><video id="cam" muted playsinline></video><div class="frame"></div>
       <button class="btn secondary" id="scan-cancel">Cancelar</button></div>` : ''}
   </section>`;
@@ -614,9 +651,11 @@ function renderTurn() {
     pd.correct = placementOk(p.cards, pd.insertIndex, pd.song.year);
     saveGame(); renderTurn();
   });
-  $('#confirm')?.addEventListener('click', confirmTurn);
+  $('#confirm')?.addEventListener('click', () => { if (pd.artistOk || pd.titleOk) confirmTurn(); });
+  $('#none')?.addEventListener('click', () => { pd.artistOk = false; pd.titleOk = false; confirmTurn(); });
+  $('#undo')?.addEventListener('click', undo);
   $('#next')?.addEventListener('click', () => { aPause(); nextPlayer(); });
-  $('#to-win')?.addEventListener('click', () => { aPause(); go('win'); });
+  $('#to-win')?.addEventListener('click', () => { aPause(); snapshot(); go('win'); });
 
   if (phase === 'listening') bindDrag();
   const m = $('#mystery');
@@ -692,6 +731,7 @@ function useToken() {
 }
 
 function reveal() {
+  snapshot();
   const pd = game.pending;
   pd.correct = placementOk(cur().cards, pd.insertIndex, pd.song.year);
   pd.phase = 'revealed';
@@ -700,6 +740,7 @@ function reveal() {
 }
 
 function confirmTurn() {
+  snapshot();
   const p = cur(), pd = game.pending;
   const any = pd.artistOk || pd.titleOk;
   const both = pd.artistOk && pd.titleOk;
@@ -746,13 +787,16 @@ function renderWin() {
     <ol class="mini-timeline big">${w.cards.map(c => `<li style="--c:${cardColor(c.year)}"><b>${c.year}</b> ${esc(c.artist)} — ${esc(c.title)}</li>`).join('')}</ol>
     <button class="btn primary wide big" id="again">Revancha</button>
     <button class="btn ghost wide" id="home">Volver al inicio</button>
+    ${undoBtn('wide')}
   </section>`;
   $('#again').onclick = () => { game = null; startGame(); };
+  $('#undo')?.addEventListener('click', undo);
   $('#home').onclick = () => { game = null; localStorage.removeItem('hz.game'); go('home'); };
 }
 
 // ================= Iconos =================
 const ICON = {
+  undo: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   gear: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   back: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
   home: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',

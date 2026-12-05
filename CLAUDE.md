@@ -19,12 +19,14 @@ Hitazo es una versión casera del juego **Hitster**, hecha como web instalable (
   3. Dice en voz alta el artista y el título.
   4. **Arrastra con el dedo** la carta misteriosa entre sus cartas. También puede moverla con las flechas ▲▼ o con las teclas de cursor.
   5. Pulsa **Desvelar carta**: la app dice si el año está bien colocado.
-  6. Se marcan los botones **Artista** y **Título** según lo que haya acertado, y se pulsa **Confirmar**.
+  6. En lugar del botón de continuar aparece abajo el recuadro **«¿Qué ha acertado X?»**, con **Artista**, **Título** y **Ninguno**. Hay que contestarlo para seguir: **Confirmar** se queda desactivado hasta que se marca Artista o Título, y **Ninguno** confirma directamente sin aciertos.
 - **La carta vale** si el año está bien colocado **y** se ha acertado al menos el artista o el título. Si no, se descarta.
 - **Fichas:** solo se gana **una ficha cuando la carta vale**. Una ficha sirve para **pasar**: cambia la canción que está sonando por otra.
 - Después se pasa el móvil al siguiente jugador, que es quien le da al play.
 - Gana el primero que llega al **número de cartas configurado** (de 3 a 30; 10 por defecto). La carta inicial cuenta.
 - Los años iguales valen en cualquier orden: la comprobación es `anterior.year <= y <= siguiente.year`.
+- **Deshacer:** antes de desvelar, confirmar, pasar al siguiente jugador o ver al ganador se guarda una copia de la partida (`snapshot()`), hasta 20, solo en memoria. El botón **Deshacer** (`undo()`) vuelve al paso anterior y aparece en la pantalla de turno, en la de pasar el móvil y en la de victoria. Si al deshacer cambia la canción, se pausa la música. El historial se borra al empezar partida y se pierde si se recarga la página.
+- Cuando la carta vale, se añade a `p.cards` en `insertIndex`. En la fase `done`, la pantalla marca esa carta en lugar de añadirla otra vez (antes salía duplicada).
 
 ## Pantalla de inicio
 Título, jugadores (de 1 a 10, con nombres), **estilo**, forma de jugar, dónde suena la música y cartas para ganar.
