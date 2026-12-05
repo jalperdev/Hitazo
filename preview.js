@@ -86,8 +86,12 @@ export async function findPreview(song) {
 export async function play(url) {
   audio.src = url;
   audio.currentTime = 0;
-  await audio.play();
+  const ok = await Promise.race([
+    audio.play().then(() => true),
+    new Promise((_, rej) => setTimeout(() => rej(new Error('El fragmento no carga. Revisa la conexión.')), 10000)),
+  ]);
   hideMetadata();
+  return ok;
 }
 export const pause = () => audio.pause();
 export const resume = () => audio.play();

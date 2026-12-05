@@ -58,6 +58,17 @@ Hay dos formas de jugar:
   3. Poner la canción en la cola y saltar a ella.
 
   Si nada funciona, lanza el error `stuck`. No uses el modo de repetición `track`: empeora el fallo.
+- **Modo `sdk` (En Hitazo):**
+  - Antes de reproducir, transfiere la reproducción al reproductor de Hitazo (`PUT /me/player` con `play:false`), para que la app de Spotify del móvil deje de sonar.
+  - Comprueba con `getCurrentState()` que suena **la canción pedida** (por id, por `linked_from` o por nombre) y no solo que algo suena. Si no es la pedida, prueba la canción suelta, después el álbum y después la cola.
+  - `pause` en este modo para tanto el reproductor de Hitazo como el dispositivo activo (`pauseAll`).
+  - Cada segundo vuelve a poner los metadatos neutros, porque el reproductor de Spotify los sobrescribe.
+  - El aviso de «Reproduciendo en Hitazo» que muestra la app de Spotify del móvil no se puede controlar desde aquí: hay que cerrar esa app o quitarle las notificaciones.
+- **Tiempos límite:**
+  - Toda petición a Spotify pasa por `fetchT`, con 12 s de límite; si se agota, da el error `timeout` y aparece el aviso «Spotify no responde».
+  - Las llamadas al reproductor usan `withTimeout`, porque `getCurrentState()` a veces no contesta nunca.
+  - El fragmento de iTunes tiene 10 s para empezar a sonar.
+  - Así el botón de play nunca se queda bloqueado.
 
 ## Archivos (todo en la raíz)
 El usuario sube los archivos desde el móvil sin carpetas, así que **no crees subcarpetas**: las rutas de `index.html`, `manifest.webmanifest` y `sw.js` suponen que todo está en la raíz.

@@ -189,6 +189,7 @@ function fallbackToPreview(e, retry) {
   if (e.kind !== 'nosdk' || setup.audio !== 'sdk') return false;
   S.dbg('Cambio a fragmentos: ' + e.message);
   setup.audio = 'preview'; saveSetup();
+  S.pauseAll();
   toast('Spotify no puede sonar dentro de Hitazo en este móvil. Uso fragmentos de 30 s.');
   retry();
   return true;
