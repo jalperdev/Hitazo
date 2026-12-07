@@ -125,7 +125,7 @@ function startGame() {
   const deck = buildDeck();
   if (deck.length < setup.count + 5) { toast('Hay muy pocas canciones para esta selección. Amplía las épocas.'); return; }
   game = {
-    players: Array.from({ length: setup.count }, (_, i) => ({ name: playerName(i), cards: [], tokens: 0 })),
+    players: Array.from({ length: setup.count }, (_, i) => ({ name: playerName(i), cards: [], tokens: 1 })),
     current: 0, target: setup.target, mode: setup.mode, style: setup.style,
     deck, deckIdx: 0, skipped: [], pending: null, winner: null, round: 1,
   };
@@ -716,20 +716,38 @@ function bindDrag() {
   });
 }
 
+// Pasar canción con una ficha: primero se enseña cuál era (artista, título y año) y luego se pone otra
 function useToken() {
   const p = cur(), pd = game.pending;
-  if (p.tokens < 1) return;
+  if (p.tokens < 1 || !pd.song) return;
+  snapshot();
+  const skipped = pd.song;
   p.tokens--;
-  game.skipped.push(songKey(pd.song));
-  toast('Ficha usada. ¡Otra canción!');
-  if (game.mode === 'qr') {
-    Object.assign(pd, { phase: 'ready', song: null, trackId: null, previewUrl: null, playing: false });
-    aPause();
-    saveGame(); renderTurn();
-  } else {
-    pd.song = null; pd.trackId = null; pd.previewUrl = null;
-    saveGame(); playSongForTurn();
-  }
+  game.skipped.push(songKey(skipped));
+  aPause();
+  // La canción pasada ya no cuenta: el turno vuelve a "listo" (si se recarga la app, sale el botón de play)
+  Object.assign(pd, { phase: 'ready', song: null, trackId: null, previewUrl: null, playing: false });
+  saveGame(); renderTurn();
+  const qr = game.mode === 'qr';
+  modal(`
+    <h2>Canción pasada</h2>
+    <p class="small">${esc(p.name)} ha usado una ficha. Esta era la canción:</p>
+    <ol class="timeline skipped-card"><li class="tcard" style="--c:${cardColor(skipped.year)}">
+      <span class="y">${skipped.year}</span>
+      <span class="meta"><b>${esc(skipped.title)}</b><span>${esc(skipped.artist)}</span></span>
+    </li></ol>
+    <p class="small">Le quedan ${p.tokens} ${p.tokens === 1 ? 'ficha' : 'fichas'}.</p>
+    <div class="sheet-actions">
+      <button class="btn primary wide big" id="m-next">${qr ? 'Escanear otra carta' : 'Siguiente canción'}</button>
+    </div>`, {
+    dismissable: false,
+    onMount: (el, close) => {
+      $('#m-next', el).onclick = () => {
+        close();
+        if (qr) { unlockAudio(); openScanner(); } else playSongForTurn();
+      };
+    },
+  });
 }
 
 function reveal() {

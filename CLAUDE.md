@@ -21,7 +21,7 @@ Hitazo es una versión casera del juego **Hitster**, hecha como web instalable (
   5. Pulsa **Desvelar carta**: la app dice si el año está bien colocado.
   6. En lugar del botón de continuar aparece abajo el recuadro **«¿Qué ha acertado X?»**, con **Artista**, **Título** y **Ninguno**. Hay que contestarlo para seguir: **Confirmar** se queda desactivado hasta que se marca Artista o Título, y **Ninguno** confirma directamente sin aciertos.
 - **La carta vale** si el año está bien colocado **y** se ha acertado al menos el artista o el título. Si no, se descarta.
-- **Fichas:** solo se gana **una ficha cuando la carta vale**. Una ficha sirve para **pasar**: cambia la canción que está sonando por otra.
+- **Fichas:** cada jugador **empieza con 1 ficha**, y solo se gana **otra cuando la carta vale**. Una ficha sirve para **pasar**: cambia la canción que está sonando por otra. Al pasar, la música se para y sale un aviso, que no se puede cerrar tocando fuera, con el **artista, el título y el año** de la canción pasada. Después se pulsa **Siguiente canción** (o **Escanear otra carta** en el modo QR). Pasar canción también se puede deshacer.
 - Después se pasa el móvil al siguiente jugador, que es quien le da al play.
 - Gana el primero que llega al **número de cartas configurado** (de 3 a 30; 10 por defecto). La carta inicial cuenta.
 - Los años iguales valen en cualquier orden: la comprobación es `anterior.year <= y <= siguiente.year`.

@@ -363,3 +363,6 @@ a { color: var(--ice); }
 
 /* Si queda un estilo suelto al final, ocupa toda la fila */
 .style-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.skipped-card { margin: 12px 0 4px; }
+.skipped-card .tcard { transform: none; }
